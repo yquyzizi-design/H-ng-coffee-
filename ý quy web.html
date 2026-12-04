@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mê Trang Coffee — Người Bạn Tinh Thần Vô Giá</title>
+  <style>
+    :root {
+      --espresso: #2B1810;
+      --roast: #4E2E1E;
+      --caramel: #9C6234;
+      --gold: #C9973B;
+      --gold-soft: #E8C782;
+      --cream: #FAF6F0;
+      --cream-2: #F2E7D8;
+      --white: #FFFFFF;
+      --ink: #24150E;
+      --muted: #6A584C;
+      --line: #E0D2C0;
+      --ok: #1E7E34;
+      --err: #B71C1C;
+      --shadow: 0 6px 20px rgba(43, 24, 16, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* HEADER & NAVIGATION */
+    .site-header {
+      background: var(--white);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: none;
+      text-align: left;
+    }
+    .brand-logo svg { width: 52px; height: 52px; flex-shrink: 0; }
+    .brand-name { font-size: 20px; font-weight: 800; color: var(--espresso); line-height: 1.15; }
+    .brand-sub { font-size: 11.5px; font-weight: 600; color: var(--caramel); letter-spacing: 0.6px; }
+
+    .nav-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-link {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--espresso);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--espresso);
+      color: var(--gold-soft);
+    }
+    .nav-cart-btn {
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-cart-btn:hover { background: var(--caramel); color: var(--white); }
+    .cart-pill {
+      background: var(--espresso);
+      color: var(--white);
+      font-size: 12px;
+      padding: 1px 7px;
+      border-radius: 10px;
+    }
+
+    /* MAIN CONTAINER */
+    .main-wrap {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      flex: 1;
+    }
+    .view-page { display: none; animation: appear 0.22s ease; }
+    .view-page.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-heading {
+      font-size: 25px;
+      color: var(--espresso);
+      border-left: 5px solid var(--gold);
+      padding-left: 14px;
+      margin-bottom: 6px;
+    }
+    .page-desc { color: var(--muted); font-size: 14.5px; margin-bottom: 22px; }
+
+    /* HERO BANNER */
+    .hero-banner {
+      background: linear-gradient(125deg, #24120A 0%, #4D2D1D 58%, #7B4C2E 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-bottom: 34px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .hero-banner h2 { font-size: 30px; color: var(--gold-soft); margin-bottom: 12px; line-height: 1.25; }
+    .hero-banner p { color: #F5ECE0; font-size: 15px; margin-bottom: 18px; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--espresso);
+      border: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-gold:hover { background: #dca946; }
+    .btn-light-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid var(--gold-soft);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .hero-side-card {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .hero-side-card h3 { color: var(--gold-soft); font-size: 18px; margin-bottom: 8px; }
+
+    /* PRODUCT CARDS & INLINE DETAIL EXPANDER */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+    .prod-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+    .prod-thumb-box {
+      height: 185px;
+      background: radial-gradient(circle, #FCF7F0 0%, #EAD8C1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+    .prod-thumb-box img { max-height: 155px; max-width: 90%; object-fit: contain; }
+    .prod-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--espresso);
+      color: var(--gold-soft);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .prod-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .prod-name { font-size: 16px; font-weight: 700; color: var(--espresso); margin-bottom: 8px; line-height: 1.35; }
+    .prod-preview { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .prod-price { font-size: 19px; font-weight: 800; color: var(--err); margin-bottom: 12px; }
+    .prod-btns { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+    .btn-sec {
+      background: var(--cream-2);
+      color: var(--espresso);
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-sec:hover { background: #e4d3bc; }
+    .btn-add {
+      background: var(--espresso);
+      color: var(--white);
+      border: none;
+      padding: 9px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-add:hover { background: var(--roast); }
+
+    /* ARTICLES */
+    .article-stack { display: flex; flex-direction: column; gap: 24px; margin-bottom: 36px; }
+    .article-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+    }
+    .article-card h3 { font-size: 21px; color: var(--espresso); margin-bottom: 12px; }
+    .article-card h4 { font-size: 16.5px; color: var(--roast); margin: 16px 0 8px; }
+    .article-card p, .article-card li { font-size: 15px; margin-bottom: 8px; }
+    .article-card ul { padding-left: 22px; margin-bottom: 12px; }
+    .callout-note {
+      background: var(--cream);
+      border-left: 4px solid var(--espresso);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      font-weight: 600;
+      color: var(--espresso);
+      margin: 12px 0;
+    }
+
+    /* TEAM BLOCK */
+    .team-card {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+    }
+    .team-card h3 { font-size: 20px; color: var(--espresso); margin-bottom: 14px; }
+    .course-bar {
+      background: var(--cream);
+      padding: 12px 16px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px 20px;
+      list-style-position: inside;
+      font-size: 14.5px;
+    }
+    .member-grid li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+
+    /* ABOUT PAGE */
+    .info-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .info-box h3 { font-size: 20px; color: var(--espresso); margin-bottom: 10px; }
+    .info-box p, .info-box li { font-size: 15px; margin-bottom: 8px; }
+    .info-box ul { padding-left: 20px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    /* CATEGORY FILTER & GROUP HEADER */
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter-btn {
+      background: var(--white);
+      color: var(--espresso);
+      border: 1.5px solid var(--caramel);
+      padding: 8px 16px;
+      border-radius: 22px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--espresso);
+      color: var(--gold-soft);
+      border-color: var(--espresso);
+    }
+    .cat-banner {
+      background: var(--cream-2);
+      border-left: 5px solid var(--espresso);
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 19px;
+      color: var(--espresso);
+      margin: 22px 0 16px;
+    }
+
+    /* ORDER & CHECKOUT */
+    .two-pane { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+    .table-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; box-shadow: var(--shadow); }
+    table.order-tbl { width: 100%; border-collapse: collapse; min-width: 580px; }
+    .order-tbl th { background: var(--espresso); color: var(--gold-soft); padding: 13px 14px; text-align: left; font-size: 14px; }
+    .order-tbl td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 14px; }
+    .mini-img { width: 52px; height: 52px; object-fit: contain; background: var(--cream); border: 1px solid var(--line); border-radius: 6px; padding: 3px; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .qty-box button { width: 28px; height: 28px; border: none; background: var(--cream-2); font-weight: bold; }
+    .qty-box span { padding: 0 10px; font-weight: 600; }
+    .rm-btn { background: #FDECEA; color: var(--err); border: 1px solid #F5C6CB; padding: 5px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 600; }
+
+    .summary-card, .checkout-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .summary-card h3, .checkout-card h3 { font-size: 18.5px; color: var(--espresso); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .sum-line { display: flex; justify-content: space-between; margin-bottom: 11px; font-size: 14.5px; }
+    .sum-line.grand { border-top: 2px solid var(--line); padding-top: 12px; font-size: 18px; font-weight: 800; color: var(--err); }
+
+    .field-group { margin-bottom: 13px; }
+    .field-group label { display: block; font-size: 13.5px; font-weight: 600; color: var(--espresso); margin-bottom: 5px; }
+    .field-group input, .field-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .field-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .radio-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .radio-box:hover { background: var(--cream); }
+
+    /* MODAL */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 2000; align-items: center; justify-content: center; padding: 18px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: var(--white); max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 26px; position: relative; }
+    .modal-x { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--cream-2); font-size: 17px; font-weight: bold; }
+    .modal-top { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: center; background: var(--cream); padding: 14px; border-radius: 10px; margin-bottom: 16px; }
+    .modal-top img { width: 100%; max-height: 135px; object-fit: contain; }
+    .modal-desc { white-space: pre-line; font-size: 14.5px; line-height: 1.7; }
+
+    /* TOAST */
+    .toast-pop {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--espresso);
+      color: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 3000;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    /* FOOTER & SLOGAN */
+    .site-footer { background: var(--espresso); color: #EADBC8; margin-top: auto; padding-top: 34px; }
+    .footer-cols {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .site-footer h4 { color: var(--gold-soft); font-size: 16.5px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid rgba(201,151,59,0.3); }
+    .site-footer p, .site-footer li { font-size: 14px; margin-bottom: 7px; list-style: none; }
+    .link-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .link-pills a { background: rgba(255,255,255,0.1); color: var(--gold-soft); padding: 6px 12px; border-radius: 6px; font-size: 13px; }
+    .link-pills a:hover { background: var(--gold); color: var(--espresso); }
+    .slogan-footer {
+      background: #1B0E08;
+      color: var(--gold-soft);
+      text-align: center;
+      padding: 15px 20px;
+      font-weight: 700;
+      font-size: 14.5px;
+      border-top: 1px solid rgba(201,151,59,0.35);
+    }
+
+    @media (max-width: 860px) {
+      .hero-banner, .two-pane, .two-col, .modal-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ĐẦU TRANG: LOGO MÊ TRANG COFFEE VÀ THANH ĐIỀU HƯỚNG -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand-logo" onclick="openPage('home')">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="46" fill="#2B1810" stroke="#C9973B" stroke-width="4"/>
+          <path d="M28 56 C28 72, 72 72, 72 56 L72 44 L28 44 Z" fill="#C9973B"/>
+          <path d="M72 47 C82 47, 82 61, 72 61" fill="none" stroke="#C9973B" stroke-width="4"/>
+          <path d="M38 36 Q35 28 40 22" fill="none" stroke="#E8C782" stroke-width="3" stroke-linecap="round"/>
+          <path d="M50 34 Q47 26 52 20" fill="none" stroke="#E8C782" stroke-width="3" stroke-linecap="round"/>
+          <path d="M62 36 Q59 28 64 22" fill="none" stroke="#E8C782" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">MÊ TRANG COFFEE</div>
+          <div class="brand-sub">NGƯỜI BẠN TINH THẦN VÔ GIÁ</div>
+        </div>
+      </button>
+
+      <nav class="nav-bar" aria-label="Điều hướng chính">
+        <button class="nav-link active" id="tab-home" onclick="openPage('home')">I. Trang chủ</button>
+        <button class="nav-link" id="tab-about" onclick="openPage('about')">II. Giới thiệu</button>
+        <button class="nav-link" id="tab-products" onclick="openPage('products')">III. Sản phẩm</button>
+        <button class="nav-link" id="tab-order" onclick="openPage('order')">IV. Đặt hàng</button>
+        <button class="nav-link" id="tab-checkout" onclick="openPage('checkout')">V. Thanh toán</button>
+        <button class="nav-cart-btn" onclick="openPage('order')">
+          🛒 Giỏ hàng <span class="cart-pill" id="cart-count-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ==================== I. TRANG CHỦ ==================== -->
+    <section id="page-home" class="view-page active">
+      <div class="hero-banner">
+        <div>
+          <h2>Mê Trang Coffee – Tinh Hoa Cà Phê Việt, Kết Nối Những Giá Trị Tinh Thần</h2>
+          <p>Hơn 25 năm đồng hành cùng người yêu cà phê Việt từ cao nguyên Ban Mê đến thành phố biển Nha Trang.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button class="btn-gold" onclick="openPage('products')">Xem danh sách sản phẩm</button>
+            <button class="btn-light-outline" onclick="openPage('about')">Giới thiệu Mê Trang</button>
+          </div>
+        </div>
+        <div class="hero-side-card">
+          <h3>BLACK FRIDAY MÊ TRANG</h3>
+          <p style="margin-bottom:8px;">Tặng phin nhôm cho đơn hàng từ <strong>199.000đ</strong></p>
+          <p style="font-size:13px; color:var(--gold-soft); margin-bottom:12px;">Áp dụng đến hết ngày 30/11/2026</p>
+          <button class="btn-gold" onclick="document.getElementById('post-blackfriday').scrollIntoView({behavior:'smooth'})">Chi tiết ưu đãi</button>
+        </div>
+      </div>
+
+      <h2 class="page-heading">Sản phẩm mới</h2>
+      <p class="page-desc">Các dòng sản phẩm mới nổi bật của Mê Trang Coffee.</p>
+      <div class="products-grid" id="home-new-grid"></div>
+
+      <div class="article-stack">
+        <!-- BÀI 1 -->
+        <article class="article-card" id="post-bitter">
+          <h3>Cà Phê Càng Đắng Càng Ngon: Gu Thưởng Thức Hay Thói Quen Cũ?</h3>
+          <p>Từ bao giờ, vị đắng lại trở thành thước đo duy nhất để đánh giá một ly cà phê ngon? Với nhiều người Việt, hình ảnh ly cà phê đen sánh, đắng đậm mỗi sáng đã in sâu vào ký ức như một thói quen thân thuộc. Chính sự quen thuộc ấy khiến không ít người mặc định rằng cà phê càng đắng càng ngon và đó mới là cà phê thật.</p>
+          <p>Tuy nhiên, đằng sau lớp vị đắng mạnh mẽ ấy, thế giới hương vị cà phê còn là một bản giao hưởng đầy tinh tế với nhiều cung bậc cảm xúc khác nhau.</p>
+          <div class="callout-note">Cà phê ngon không chỉ được đánh giá qua vị đắng. Vị đắng là một phần của hương vị cà phê, nhưng không phải toàn bộ giá trị của cà phê.</div>
+
+          <h4>1. Giải mã nguồn gốc vị đắng trong từng hạt cà phê</h4>
+          <p>Vị đắng tự nhiên của cà phê đến từ caffeine cùng nhiều hợp chất có sẵn hoặc được biến đổi trong quá trình rang. Mức độ đắng đậm hay thanh nhẹ phụ thuộc vào giống hạt, điều kiện canh tác, kỹ thuật rang xay và phương pháp chiết xuất.</p>
+          <ul>
+            <li><strong>Cà phê Robusta – Đậm đà, mạnh mẽ và cá tính:</strong> Cà phê Robusta mang đặc trưng hàm lượng caffeine tương đối cao, tạo nên hương vị đậm đà, mạnh mẽ và vị đắng rõ nét. Đây là dòng cà phê rất phù hợp với gu pha phin truyền thống của người Việt, đặc biệt khi thưởng thức cà phê đen đá hoặc cà phê sữa đá.</li>
+            <li><strong>Cà phê Arabica – Thanh nhẹ, tinh tế và quyến rũ:</strong> Cà phê Arabica nổi bật với hương thơm phong phú, vị đắng thường dịu nhẹ hơn, hòa quyện cùng độ chua thanh tự nhiên. Tùy thuộc vào vùng trồng và phương pháp chế biến, Arabica có thể mang đến nhiều sắc thái hương vị tinh tế khác nhau.</li>
+          </ul>
+          <p>Robusta và Arabica mang những đặc trưng hương vị riêng biệt. Gợi ý trải nghiệm: Khám phá hương vị cà phê Robusta và Arabica cùng Mê Trang. Nếu bạn yêu thích nét trầm ổn, đắng đậm và mạnh mẽ của hạt Robusta, hãy trải nghiệm dòng cà phê Robusta Mê Trang. Ngược lại, nếu muốn khám phá sự thanh thoát và tinh tế, cà phê Arabica Mê Trang là một lựa chọn đáng để thưởng thức.</p>
+
+          <h4>2. Ba yếu tố làm nên một ly cà phê nguyên chất chuẩn gu</h4>
+          <p>Một tách cà phê nguyên chất chạm đến trái tim người thưởng thức không chỉ dừng lại ở vị đắng nơi đầu lưỡi, mà còn được cảm nhận qua sự hài hòa của ba tầng hương vị.</p>
+          <ul>
+            <li><strong>1. Hương thơm (Aroma):</strong> Hương thơm nồng nàn, mộc mạc đánh thức khứu giác ngay từ khoảnh khắc nước nóng chạm vào lớp bột cà phê. Mỗi loại hạt, mức độ rang và phương pháp chế biến có thể tạo nên những sắc thái hương thơm khác biệt.</li>
+            <li><strong>02. Hương vị (Flavor):</strong> Là sự kết hợp giữa vị đắng, chút chua thanh tự nhiên và cảm nhận ngọt dịu. Sự cân bằng giữa các sắc thái này góp phần tạo nên trải nghiệm thưởng thức cà phê phong phú.</li>
+            <li><strong>03. Thể chất và hậu vị (Body & Aftertaste):</strong> Thể chất là cảm giác đầy đặn, mượt mà hoặc thanh nhẹ khi cà phê lướt qua khoang miệng. Hậu vị là những dư âm hương vị còn đọng lại sau khi thưởng thức, góp phần tạo nên dấu ấn riêng của mỗi tách cà phê.</li>
+          </ul>
+          <p>Lựa chọn cân bằng – Khám phá gu cà phê pha phin cùng Mê Trang. Để khám phá sự hài hòa giữa vị đắng đậm đà và hương thơm tinh tế trong một tách cà phê pha phin tại nhà, bạn có thể trải nghiệm dòng cà phê sạch MC1 hoặc cà phê Ocean Blue của Mê Trang.</p>
+
+          <h4>3. Đừng để thói quen giới hạn trải nghiệm thưởng thức của bạn</h4>
+          <p>Vị đắng là một nét đẹp trong văn hóa thưởng thức cà phê Việt, nhưng đó không phải là tiêu chuẩn duy nhất. Khi chậm rãi lắng nghe từng nốt hương nguyên bản, bạn sẽ nhận ra cà phê phong phú và tinh tế hơn những gì mình từng nghĩ.</p>
+          <p>Cà phê có vị đắng không đồng nghĩa với cà phê có chất lượng cao hơn. Tương tự, một ly cà phê mang vị chua thanh tự nhiên cũng không có nghĩa là cà phê kém chất lượng. Mỗi đặc điểm hương vị đều góp phần tạo nên nét riêng của từng dòng cà phê.</p>
+          <p>Hãy mở lòng để khám phá những tầng hương vị mới và tìm cho mình một chuẩn mực thưởng thức riêng biệt mỗi ngày. Cùng cà phê Mê Trang khám phá những dòng cà phê rang xay mang hương vị đặc trưng, đồng hành cùng bạn trong từng khoảnh khắc thưởng thức.</p>
+        </article>
+
+        <!-- BÀI 2 -->
+        <article class="article-card" id="post-blackfriday">
+          <h3>Black Friday Mê Trang: Tặng phin nhôm cho đơn hàng từ 199.000đ</h3>
+          <p>Black Friday đã đến với ưu đãi dành cho những người yêu cà phê. Khi chọn mua các sản phẩm cà phê rang xay Mê Trang, bạn có cơ hội nhận thêm một chiếc phin nhôm cao cấp để thưởng thức cà phê pha phin tại nhà.</p>
+          <h4>Ưu đãi Black Friday: Tặng phin nhôm cho đơn từ 199.000đ</h4>
+          <p>Trong thời gian diễn ra chương trình, mỗi đơn hàng có giá trị từ 199.000đ được tặng 1 phin nhôm cao cấp. Đây là món quà thiết thực dành cho những ai yêu thích cách pha phin truyền thống và muốn tự chuẩn bị ly cà phê hợp gu mỗi ngày.</p>
+          <p>Bạn có thể lựa chọn các dòng cà phê rang xay Mê Trang theo khẩu vị và cách pha yêu thích, từ cà phê đen đá đậm vị đến cà phê sữa pha phin.</p>
+          <p><strong>Thời gian áp dụng:</strong> Chương trình Black Friday của Mê Trang Coffee áp dụng đến hết ngày 30/11/2026.</p>
+          <h4>Đặt cà phê Mê Trang ở đâu?</h4>
+          <p>Bạn có thể đặt hàng qua:</p>
+          <ul>
+            <li>Email: online@metrang.com.vn</li>
+            <li>Hotline: 19002070</li>
+            <li>FB: <a href="https://www.facebook.com/MeTrangJSC" target="_blank" style="color:var(--caramel); text-decoration:underline;">https://www.facebook.com/MeTrangJSC</a></li>
+            <li>Youtube: <a href="https://www.youtube.com/@metrangcoffee" target="_blank" style="color:var(--caramel); text-decoration:underline;">https://www.youtube.com/@metrangcoffee</a></li>
+            <li>Instagram: <a href="https://metrang.com.vn/ca-phe-sua-hoa-tan-3in1-tui-50-goi-white-instant-coffee-3in1#" target="_blank" style="color:var(--caramel); text-decoration:underline;">https://metrang.com.vn/ca-phe-sua-hoa-tan-3in1-tui-50-goi-white-instant-coffee-3in1#</a></li>
+            <li>Shopee: <a href="https://vn.shp.ee/DnSrMcWC" target="_blank" style="color:var(--caramel); text-decoration:underline;">https://vn.shp.ee/DnSrMcWC</a></li>
+          </ul>
+          <p>Hãy chọn dòng cà phê phù hợp và đặt hàng trong thời gian chương trình để nhận quà tặng phin nhôm từ Mê Trang Coffee.</p>
+        </article>
+
+        <!-- BÀI 3 -->
+        <article class="article-card" id="post-brew">
+          <h3>Pha cà phê phin tại nhà đậm vị: Chọn đúng cà phê rang xay</h3>
+          <p>Một ly cà phê phin ngon bắt đầu từ loại cà phê phù hợp với khẩu vị. Tùy cách uống đen đá, cà phê sữa hay uống nóng, bạn có thể chọn dòng cà phê có hương thơm, độ đậm và hậu vị khác nhau. Chọn đúng cà phê rang xay để mỗi sáng ở nhà đều có một ly phin hợp gu.</p>
+          <h4>Ba gợi ý cà phê rang xay Mê Trang để pha phin tại nhà</h4>
+          <p>Nếu đang tìm cà phê rang xay để pha phin tại nhà, Mê Trang gợi ý ba lựa chọn đáng tham khảo: cà phê MC1, Ocean Blue và Robusta bột.</p>
+          <ul>
+            <li><strong>1. Cà phê pha phin MC1: Đậm đà và hài hòa:</strong> MC1 phù hợp với người thích ly cà phê có vị đậm nhưng vẫn êm, dễ uống. Hương vị cân bằng có thể dùng để pha cà phê đen hoặc kết hợp với sữa, tùy sở thích. Nếu bạn mới bắt đầu tự pha phin tại nhà và muốn tìm một lựa chọn dễ làm quen, MC1 là dòng cà phê có thể cân nhắc.</li>
+            <li><strong>2. Ocean Blue: Hương thơm nồng nàn, khác biệt:</strong> Ocean Blue dành cho người thích cà phê có hương thơm rõ và phong cách thưởng thức giàu năng lượng. Sản phẩm gợi nhắc đến tinh thần trẻ trung, phóng khoáng của vùng biển Nha Trang. Bạn có thể pha Ocean Blue bằng phin để thưởng thức nóng, thêm đá hoặc kết hợp với sữa theo khẩu vị.</li>
+            <li><strong>3. Robusta bột: Lựa chọn cho gu cà phê truyền thống:</strong> Robusta bột phù hợp với người yêu thích vị cà phê mạnh, đậm và hậu vị kéo dài. Đây là lựa chọn quen thuộc cho những ai chuộng cà phê đen đá hoặc cà phê sữa pha phin có vị rõ nét.</li>
+          </ul>
+          <h4>Bí quyết pha phin ngon tại nhà</h4>
+          <p>Để ly cà phê có hương vị dễ chịu, hãy bắt đầu với cà phê mới mở bao bì và phin sạch, khô. Cho lượng bột vừa đủ vào phin, lắc nhẹ để mặt cà phê phẳng rồi đặt nắp gài vừa tay. Rót một ít nước nóng để làm ẩm bột, chờ cà phê ngấm nước trước khi châm thêm.</p>
+          <p>Khi cà phê bắt đầu nhỏ giọt, hãy để nước chảy đều, không ép nắp gài quá chặt. Bạn có thể điều chỉnh lượng cà phê, nước và thời gian chảy để tìm ra tỷ lệ hợp khẩu vị.</p>
+          <p>Với cà phê đen đá, hãy thử thưởng thức cà phê sau khi pha cùng đá. Với cà phê sữa, thêm sữa đặc theo độ ngọt mong muốn để cân bằng vị đắng. Hãy điều chỉnh lượng cà phê, nước và thời gian chảy theo khẩu vị của bạn.</p>
+          <h4>Chọn dòng cà phê hợp gu của bạn</h4>
+          <p>Mỗi người có một cách thưởng thức cà phê riêng. Bạn có thể chọn MC1 nếu thích vị đậm hài hòa, Ocean Blue nếu muốn khám phá hương thơm khác biệt, hoặc Robusta bột nếu chuộng vị mạnh và hậu vị sâu.</p>
+        </article>
+      </div>
+
+      <!-- THÔNG TIN THÀNH VIÊN Ở CUỐI TRANG CHỦ -->
+      <div class="team-card">
+        <h3>Thông tin thành viên</h3>
+        <div class="course-bar">
+          <div><strong>Tên môn học:</strong> Thương mại điện tử</div>
+          <div><strong>Tên giảng viên:</strong> TS. Vũ Thị Nữ</div>
+          <div><strong>Địa chỉ email:</strong> han4654010056@st.qnu.edu.vn</div>
+        </div>
+        <ol class="member-grid">
+          <li>Phạm Thị Danh</li>
+          <li>Thái Quốc Hào</li>
+          <li>Lê Huyền Hân</li>
+          <li>Lê Thị Thanh Hiền</li>
+          <li>Thái Thị Yến Nhi</li>
+          <li>Nguyễn Hồng Phúc</li>
+          <li>Phan Thị Ý Quy</li>
+          <li>Nguyễn Ngọc Quỳnh</li>
+          <li>Đặng Phương Thư</li>
+          <li>Nguyễn Hưng Thảo Vi</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==================== II. TRANG GIỚI THIỆU ==================== -->
+    <section id="page-about" class="view-page">
+      <h2 class="page-heading">II. TRANG GIỚI THIỆU CÀ PHÊ MÊ TRANG</h2>
+      <p class="page-desc">MÊ TRANG COFFEE – NGƯỜI BẠN TINH THẦN VÔ GIÁ</p>
+
+      <div class="info-box">
+        <h3>Về chúng tôi</h3>
+        <p>Công ty Cổ phần Tập đoàn Cà phê Mê Trang được thành lập ngày 20/10/2000, có trụ sở tại thành phố Nha Trang, tỉnh Khánh Hòa. Trải qua hơn 25 năm hình thành và phát triển, Mê Trang từng bước khẳng định vị thế trong lĩnh vực sản xuất và cung ứng cà phê tại Việt Nam.</p>
+        <p>Xuất phát từ niềm đam mê dành cho hạt cà phê Việt, Mê Trang luôn chú trọng chất lượng sản phẩm, đổi mới công nghệ và đa dạng hóa các dòng cà phê nhằm đáp ứng nhu cầu ngày càng phong phú của người tiêu dùng.</p>
+        <p>Với thông điệp “Người bạn tinh thần vô giá”, Mê Trang mong muốn mỗi sản phẩm không chỉ mang đến hương vị cà phê thơm ngon mà còn tạo nên những khoảnh khắc kết nối và sẻ chia trong cuộc sống.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Câu chuyện thương hiệu</h3>
+          <p>Tên gọi Mê Trang được hình thành từ hai địa danh giàu ý nghĩa:</p>
+          <ul>
+            <li>MÊ – đại diện cho Ban Mê, vùng đất Tây Nguyên gắn liền với những đồi cà phê bạt ngàn và hương vị đậm đà.</li>
+            <li>TRANG – đại diện cho Nha Trang, thành phố biển nơi thương hiệu được hình thành và phát triển.</li>
+          </ul>
+          <p>Sự kết hợp giữa đại ngàn Tây Nguyên và thành phố biển Nha Trang tạo nên bản sắc riêng của Mê Trang – mang trong mình tình yêu cà phê Việt Nam cùng khát vọng vươn ra thế giới.</p>
+        </div>
+
+        <div class="info-box">
+          <h3>Lịch sử hình thành và phát triển</h3>
+          <ul>
+            <li>20/10/2000: Cà phê Mê Trang chính thức được thành lập.</li>
+            <li>Giai đoạn phát triển: Từng bước đầu tư vào sản xuất, công nghệ rang xay và nâng cao chất lượng sản phẩm.</li>
+            <li>Mở rộng thị trường: Phát triển hệ thống phân phối, đưa sản phẩm đến người tiêu dùng trong nước và quốc tế.</li>
+            <li>Hiện nay: Tiếp tục đa dạng hóa sản phẩm, cải tiến công nghệ và nâng cao giá trị thương hiệu cà phê Việt Nam.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Tầm nhìn và sứ mệnh</h3>
+          <p><strong>Tầm nhìn:</strong> Không ngừng phát triển, đưa Mê Trang trở thành thương hiệu cà phê Việt Nam có vị thế trên thị trường trong nước và quốc tế.</p>
+          <p><strong>Sứ mệnh:</strong> Xây dựng và phát triển thương hiệu cà phê Mê Trang của Việt Nam trở thành thương hiệu toàn cầu, góp phần nâng cao giá trị hạt cà phê Việt Nam.</p>
+          <p><strong>Giá trị hướng đến:</strong></p>
+          <ul>
+            <li>Nâng cao chất lượng và giá trị cà phê Việt.</li>
+            <li>Không ngừng đổi mới, ứng dụng công nghệ hiện đại.</li>
+            <li>Mang đến sản phẩm chất lượng và an toàn.</li>
+            <li>Có trách nhiệm với khách hàng, cộng đồng và môi trường.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>Các dòng sản phẩm & Vì sao lựa chọn Mê Trang?</h3>
+          <p><strong>Các dòng sản phẩm:</strong> Mê Trang phát triển đa dạng sản phẩm, đáp ứng nhiều phong cách và nhu cầu thưởng thức cà phê:</p>
+          <ul>
+            <li>Cà phê hạt rang: Phù hợp với người yêu thích hương vị nguyên bản và pha chế chuyên nghiệp.</li>
+            <li>Cà phê rang xay: Giữ nét thưởng thức cà phê truyền thống, tiện lợi trong pha chế.</li>
+            <li>Cà phê hòa tan: Nhanh chóng, tiện lợi, phù hợp với nhịp sống hiện đại.</li>
+            <li>Cà phê phin giấy: Mang trải nghiệm cà phê pha lọc đến mọi nơi.</li>
+            <li>Trà: Mở rộng lựa chọn đồ uống cho khách hàng.</li>
+          </ul>
+          <p><strong>Vì sao lựa chọn Mê Trang?</strong></p>
+          <ul>
+            <li>Hơn 25 năm kinh nghiệm: Không ngừng tích lũy kinh nghiệm trong lĩnh vực sản xuất và kinh doanh cà phê.</li>
+            <li>Công nghệ hiện đại: Đầu tư máy móc, thiết bị và cải tiến quy trình sản xuất.</li>
+            <li>Sản phẩm đa dạng: Nhiều dòng cà phê và trà, đáp ứng các nhu cầu thưởng thức khác nhau.</li>
+            <li>Chú trọng chất lượng: Quan tâm đến nguyên liệu, quy trình chế biến và chất lượng sản phẩm.</li>
+            <li>Khát vọng vươn xa: Mang hương vị cà phê Việt Nam đến gần hơn với người tiêu dùng trong nước và quốc tế.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box" style="background: var(--cream-2);">
+        <h3>Thông tin liên hệ</h3>
+        <p><strong>MÊ TRANG COFFEE – NGƯỜI BẠN TINH THẦN VÔ GIÁ</strong></p>
+        <ul>
+          <li>Địa chỉ: 66 Đường 2/4, phường Bắc Nha Trang, tỉnh Khánh Hòa, Việt Nam.</li>
+          <li>Hotline: 1900 2070</li>
+          <li>Email: online@metrang.com.vn</li>
+          <li>Website: www.metrang.com.vn</li>
+        </ul>
+        <p style="margin-top:8px; font-weight:600;">Mê Trang – Tinh hoa cà phê Việt, kết nối những giá trị tinh thần.</p>
+      </div>
+    </section>
+
+    <!-- ==================== III. TRANG SẢN PHẨM ==================== -->
+    <section id="page-products" class="view-page">
+      <h2 class="page-heading">III. TRANG SẢN PHẨM</h2>
+      <p class="page-desc">3 danh mục chính (15 sản phẩm) cùng 4 sản phẩm mới — đầy đủ mô tả sản phẩm và giá bán.</p>
+
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="setCategoryFilter('all', this)">Tất cả sản phẩm (19)</button>
+        <button class="filter-btn" onclick="setCategoryFilter('ground', this)">DANH MỤC 1: CÀ PHÊ RANG XAY (5)</button>
+        <button class="filter-btn" onclick="setCategoryFilter('bean', this)">DANH MỤC 2: CÀ PHÊ HẠT RANG (5)</button>
+        <button class="filter-btn" onclick="setCategoryFilter('vacuum', this)">DANH MỤC 3: CÀ PHÊ HÚT CHÂN KHÔNG (5)</button>
+        <button class="filter-btn" onclick="setCategoryFilter('new', this)">SẢN PHẨM MỚI (4)</button>
+      </div>
+
+      <div id="catalog-groups"></div>
+    </section>
+
+    <!-- ==================== IV. TRANG ĐẶT HÀNG ==================== -->
+    <section id="page-order" class="view-page">
+      <h2 class="page-heading">IV. TRANG ĐẶT HÀNG</h2>
+      <p class="page-desc">Danh sách sản phẩm, điều chỉnh số lượng, xóa sản phẩm và tổng đơn hàng.</p>
+
+      <div class="two-pane">
+        <div class="table-card">
+          <table class="order-tbl">
+            <thead>
+              <tr>
+                <th>Hình ảnh sản phẩm</th>
+                <th>Tên sản phẩm</th>
+                <th>Giá bán</th>
+                <th>Điều chỉnh số lượng</th>
+                <th>Thành tiền</th>
+                <th>Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="order-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="summary-card">
+          <h3>Tổng đơn hàng</h3>
+          <div class="sum-line"><span>Tổng số lượng sản phẩm:</span><strong id="sum-qty">0</strong></div>
+          <div class="sum-line"><span>Tổng tiền hàng:</span><strong id="sum-sub">0₫</strong></div>
+          <div class="sum-line"><span>Phí vận chuyển:</span><strong id="sum-ship">0₫</strong></div>
+          <div class="sum-line grand"><span>Tổng thanh toán dự kiến:</span><span id="sum-total">0₫</span></div>
+          <p id="gift-status" style="font-size:13px; color:var(--ok); font-weight:600; margin-bottom:14px;"></p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn-gold" onclick="proceedCheckout()">Tiến hành thanh toán</button>
+            <button class="btn-sec" onclick="openPage('products')">Tiếp tục mua sắm</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== V. TRANG THANH TOÁN ==================== -->
+    <section id="page-checkout" class="view-page">
+      <h2 class="page-heading">V. TRANG THANH TOÁN</h2>
+      <p class="page-desc">Nhập thông tin khách hàng, kiểm tra đơn hàng, chọn phương thức thanh toán và xác nhận.</p>
+
+      <div class="two-pane" id="checkout-panel">
+        <form class="checkout-card" onsubmit="confirmOrder(event)">
+          <h3>1. Thông tin khách hàng</h3>
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label>Họ và tên *</label>
+              <input type="text" id="f-name" required placeholder="Họ và tên" />
+            </div>
+            <div class="field-group">
+              <label>Số điện thoại *</label>
+              <input type="tel" id="f-phone" required placeholder="Số điện thoại" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Email *</label>
+            <input type="email" id="f-email" required placeholder="Email" />
+          </div>
+          <div class="field-grid-2">
+            <div class="field-group">
+              <label>Tỉnh/thành phố *</label>
+              <input type="text" id="f-city" required placeholder="Tỉnh/thành phố" />
+            </div>
+            <div class="field-group">
+              <label>Phường/xã *</label>
+              <input type="text" id="f-ward" required placeholder="Phường/xã" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Địa chỉ nhận hàng *</label>
+            <input type="text" id="f-addr" required placeholder="Số nhà, đường..." />
+          </div>
+          <div class="field-group">
+            <label>Ghi chú đơn hàng (nếu có)</label>
+            <textarea id="f-note" rows="2" placeholder="Ghi chú đơn hàng (nếu có)"></textarea>
+          </div>
+
+          <h3 style="margin-top:20px;">3. Phương thức thanh toán</h3>
+          <label class="radio-box">
+            <input type="radio" name="payMethod" value="Thanh toán khi nhận hàng (COD)" checked />
+            <span>Thanh toán khi nhận hàng (COD)</span>
+          </label>
+          <label class="radio-box">
+            <input type="radio" name="payMethod" value="Chuyển khoản ngân hàng" />
+            <span>Chuyển khoản ngân hàng</span>
+          </label>
+          <label class="radio-box">
+            <input type="radio" name="payMethod" value="Thanh toán qua ví điện tử" />
+            <span>Thanh toán qua ví điện tử</span>
+          </label>
+
+          <button type="submit" class="btn-gold" style="width:100%; margin-top:12px; font-size:15.5px;">
+            Xác nhận đặt hàng
+          </button>
+        </form>
+
+        <div class="summary-card">
+          <h3>2. Thông tin đơn hàng</h3>
+          <div id="checkout-line-items" style="margin-bottom:14px;"></div>
+          <div class="sum-line"><span>Phí vận chuyển:</span><strong id="chk-ship">0₫</strong></div>
+          <div class="sum-line grand"><span>Tổng tiền cần thanh toán:</span><span id="chk-total">0₫</span></div>
+        </div>
+      </div>
+
+      <!-- 4. XÁC NHẬN ĐẶT HÀNG -->
+      <div id="checkout-success" class="info-box" style="display:none; border:2px solid var(--ok);">
+        <h3 style="color:var(--ok);">Thông báo đặt hàng thành công!</h3>
+        <p>Đơn hàng của bạn đã được ghi nhận tại Mê Trang Coffee.</p>
+        <div id="receipt-box" style="background:var(--cream); padding:16px; border-radius:8px; margin:14px 0;"></div>
+        <p><strong>Thông tin liên hệ hỗ trợ:</strong></p>
+        <ul>
+          <li>Email: online@metrang.com.vn</li>
+          <li>Hotline: 19002070</li>
+          <li>Địa chỉ: 66 Đường 2/4, Phường Bắc Nha Trang, Tỉnh Khánh Hòa, Việt Nam</li>
+        </ul>
+        <button class="btn-gold" style="margin-top:14px;" onclick="continueShoppingAfterOrder()">Tiếp tục mua sắm</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL MÔ TẢ SẢN PHẨM -->
+  <div class="modal-bg" id="prod-modal" onclick="if(event.target.id==='prod-modal') closeProdModal()">
+    <div class="modal-box">
+      <button class="modal-x" onclick="closeProdModal()">✕</button>
+      <div id="prod-modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast-pop" id="toast-bar"></div>
+
+  <!-- CUỐI TRANG & CHÂN TRANG -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div>
+        <h4>THÔNG TIN LIÊN HỆ</h4>
+        <p>Email: online@metrang.com.vn</p>
+        <p>Hotline: 19002070</p>
+        <p>Địa chỉ: 66 Đường 2/4, Phường Bắc Nha Trang, Tỉnh Khánh Hòa, Việt Nam</p>
+      </div>
+      <div>
+        <h4>KẾT NỐI VỚI MÊ TRANG</h4>
+        <div class="link-pills">
+          <a href="https://www.facebook.com/MeTrangJSC" target="_blank">FB</a>
+          <a href="https://www.youtube.com/@metrangcoffee" target="_blank">Youtube</a>
+          <a href="https://metrang.com.vn/ca-phe-sua-hoa-tan-3in1-tui-50-goi-white-instant-coffee-3in1#" target="_blank">Instagram</a>
+          <a href="https://vn.shp.ee/DnSrMcWC" target="_blank">Shopee</a>
+        </div>
+      </div>
+      <div>
+        <h4>MÊ TRANG COFFEE</h4>
+        <p>Công ty Cổ phần Tập đoàn Cà phê Mê Trang (Thành lập 20/10/2000).</p>
+        <p>Website: www.metrang.com.vn</p>
+      </div>
+    </div>
+    <div class="slogan-footer">
+      MÊ TRANG COFFEE – NGƯỜI BẠN TINH THẦN VÔ GIÁ | MÊ TRANG – TINH HOA CÀ PHÊ VIỆT, KẾT NỐI NHỮNG GIÁ TRỊ TINH THẦN
+    </div>
+  </footer>
+
+  <script>
+    /* ================= KHỐI MÔ TẢ DÙNG CHUNG ================= */
+    const BENEFITS_AND_COMMIT = `LỢI ÍCH CỦA VIỆC UỐNG CÀ PHÊ MỖI NGÀY
+1. Khởi động buổi sáng. Một tách cà phê vào buổi sáng giúp tỉnh táo và hoạt bát hơn. ...
+2. Kẻ thù của ung thư và bệnh tật. ...
+3. Bảo vệ cơ thể khỏi bệnh tật. ...
+4. Mang lại sự vui vẻ, sảng khoái. ...
+5. Hỗ trợ cho người bệnh hen. ...
+6. Giảm đau. ...
+7. Tăng cường trí nhớ ...
+8. Hỗ trợ tập luyện.
+9. Giúp giảm cân
+CAM KẾT CỦA GIAN HÀNG:
+✅ Sản phẩm chính hãng, giao hàng đúng như hình ảnh trên trang web
+✅ Hỗ trợ đổi trả khi khách hàng có khiếu nại`;
+
+    const BREW_PHIN_4 = `HƯỚNG DẪN PHA CÀ PHÊ:
+1. Cho vào phin 03 muỗng cà phê bột khoảng 25g
+2. Lắc đều và ép nhẹ bên trong
+3. Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+4. Thêm đường, sữa, đá...tùy ý thích của bạn`;
+
+    const BREW_BEAN_5 = `HƯỚNG DẪN PHA CÀ PHÊ:
+1. Xay nhỏ cà phê hạt
+2. Cho vào phin 03 muỗng cà phê bột khoảng 25g
+3. Lắc đều và ép nhẹ bên trong
+4. Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+5. Thêm đường, sữa, đá...tùy ý thích của bạn`;
+
+    const MC_DESC = `Với tất cả tình yêu, niềm đam mê và nhiệt huyết, Mê Trang đã không ngừng nghiên cứu để tạo ra dòng sản phẩm cà phê sạch pha phin MC. Cà phê MC được sản xuất trên dây chuyền hiện đại khép kín, vùng nguyên liệu hoàn toàn sạch.
+- Chúng tôi cam kết: Cà phê MC không dư lượng thuốc bảo vệ thực vât, không tạp chất, không pha trộn.
+- Cà phê MC có màu nâu đỏ, hơi đen, thơm nồng, đắng thanh, đậm đà hương vị Arabica và Robusta. Sự khác biệt về hương vị của các sản phẩm là ở hàm lượng cafein:
+*Hàm lượng cafein:
+- MC1: 1.0% - 1.1%
+- MC2: 1.1% - 1.2%
+- MC3: 1.2% - 1.3%`;
+
+    const OCEAN_DESC = `Ocean Blue là một sản phẩm đặc trưng cho khẩu vị thưởng thức của nơi công ty hình thành và phát triển – TP. Nha Trang. Qua thời gian dài nghiên cứu, chúng tôi đã tạo ra sản phẩm Ocean Blue đậm đà, thơm nồng, vị đắng dịu đáp ứng tất cả quý khách sành điệu và khó tính nhất.`;
+
+    const WEASEL_DESC = `Cà phê Chồn là loại cà phê mà con chồn hương ăn các trái cà phê chín đỏ và ngon nhất trên cây cà phê. Chính chất enzyme dịch vị tiết ra từ dạ dày con chồn đã tạo ra vị đặc biệt của cà phê trong quá trình lên men. Mê Trang đã kết hợp với các nhà khoa học dày công nghiên cứu tạo ra men vi sinh giống như chất enzyme ở dạ dày con chồn. Hương vị cà phê Chồn sẽ gây ấn tượng mạnh ngay từ lần uống đầu tiên.`;
+
+    function createImgSVG(label, weight, c1, c2, gold) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="220" viewBox="0 0 240 220">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect x="46" y="14" width="148" height="192" rx="14" fill="url(#g)" stroke="${gold}" stroke-width="3"/>
+        <circle cx="120" cy="62" r="20" fill="${gold}"/>
+        <text x="120" y="68" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="${c1}" text-anchor="middle">MT</text>
+        <text x="120" y="104" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#FFF" text-anchor="middle">MÊ TRANG COFFEE</text>
+        <text x="120" y="130" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="${gold}" text-anchor="middle">${label}</text>
+        <rect x="68" y="152" width="104" height="24" rx="12" fill="rgba(255,255,255,0.16)"/>
+        <text x="120" y="168" font-family="Arial,sans-serif" font-size="10.5" font-weight="bold" fill="#FFF" text-anchor="middle">${weight}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    /* ================= DỮ LIỆU 19 SẢN PHẨM ================= */
+    const PRODUCTS = [
+      // SẢN PHẨM MỚI (4)
+      {
+        id: "new-1", group: "new", tag: "Sản phẩm mới",
+        img: createImgSVG("CÀ PHÊ MUỐI", "12 stick x 18g", "#1C5D7A", "#0E3547", "#F2C97D"),
+        name: "Cà phê muối", price: 88000,
+        preview: "“Cà Phê Muối Hòa Tan Mê Trang– Dịu Êm Vị Biển, Đậm Đà Chất Việt”. Bắt trọn xu hướng, mang trải nghiệm “cà phê muối chuẩn vị quán” về nhà.",
+        desc: `“Cà Phê Muối Hòa Tan Mê Trang– Dịu Êm Vị Biển, Đậm Đà Chất Việt”
+Bắt trọn xu hướng, mang trải nghiệm “cà phê muối chuẩn vị quán” về nhà
+Thương hiệu: Mê Trang Coffee
+Quy cách đóng gói: 
+Hộp: 12 stick x 18g/hộp
+Thùng: 20 hộp/thùng
+Hướng dẫn sử dụng:
+Pha nóng: Hòa 1 gói cà phê muối biển hòa tan với 70 ml nước nóng, khuấy đều và thưởng thức.
+Pha đá: Hòa 2 gói cà phê muối biển hòa tan với 70 ml nước nóng, khuấy đều, thêm đá và thưởng thức.
+Hạn sử dụng: 24 tháng kể từ ngày sản xuất
+Bảo quản: Nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp`
+      },
+      {
+        id: "new-2", group: "new", tag: "Sản phẩm mới",
+        img: createImgSVG("3IN1 MCi", "Túi 500gram", "#8C3B1E", "#4A1C0D", "#F4D08A"),
+        name: "Cà phê sữa hòa tan 3in1 - túi 500gram (White instant coffee 3in1)", price: 116000,
+        preview: "Cà phê hòa tan MCi được sản xuất từ những giống cà phê với chất lượng hạt tốt nhất tại vùng đất đỏ Bazan của Ban Mê Thuột – Việt Nam.",
+        desc: `Cà phê hòa tan MCi được sản xuất từ những giống cà phê với chất lượng hạt tốt nhất tại vùng đất đỏ Bazan của Ban Mê Thuột – Việt Nam. Vị đậm đà nguyên thủy của cà phê pha phin được giữ lại trọn vẹn trong cà phê hòa tan MCi.
+Sản phẩm MCi hòa tan được sản xuất trên dây chuyền hiện đại. Vì vậy, cà phê hòa tan MCi đảm bảo đem đến người tiêu dùng chất lượng tốt nhất.
+Cà phê hòa tan MCi 3in1 gây ấn tượng với người thưởng thức bằng việc cân bằng hài hòa giữa 3 vị: cà phê, đường và sữa.
+Thành phần: Cà phê hòa tan 20%, đường, bột kem
+Hạn sử dụng: 2 Năm
+👉 Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+👉 Khối lượng (Netweight): 500gram
+HƯỚNG DẪN PHA CÀ PHÊ HÒA TAN 3IN1:
+1️⃣ Cho 45ml nước sôi vào ly
+2️⃣ Cho 1 gói cà phê hòa tan MCi vào khuấy đều
+3️⃣ Cho thêm đá và thưởng thức, nếu uống nóng cho lượng nước gấp đôi (Dùng 2 gói cho người thích uống đậm)
+${BENEFITS_AND_COMMIT}`
+      },
+      {
+        id: "new-3", group: "new", tag: "Sản phẩm mới",
+        img: createImgSVG("3IN1 MCi", "Túi 24 gói", "#9E4722", "#57220D", "#F4D08A"),
+        name: "Cà phê sữa hòa tan 3in1 - túi 24 gói (White instant coffee 3in1)", price: 90000,
+        preview: "Thành phần: Cà phê hòa tan 20%, đường, bột kem. Hạn sử dụng: 2 Năm.",
+        desc: `Thành phần: Cà phê hòa tan 20%, đường, bột kem
+Hạn sử dụng: 2 Năm
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+HƯỚNG DẪN PHA CÀ PHÊ HÒA TAN:
+1. Cho 45ml nước sôi vào ly
+2. Cho 1 gói cà phê hòa tan MCi vào khuấy đều
+3. Cho thêm đá và thưởng thức, nếu uống nóng cho lượng nước gấp đôi (Dùng 2 gói cho người thích uống đậm)`
+      },
+      {
+        id: "new-4", group: "new", tag: "Sản phẩm mới",
+        img: createImgSVG("3IN1 MCi", "Túi 50 gói", "#7A3015", "#3E1507", "#F4D08A"),
+        name: "Cà phê sữa hòa tan 3in1 - túi 50 gói (White instant coffee 3in1)", price: 186000,
+        preview: "Thành phần: Cà phê hòa tan 20%, đường, bột kem. Hạn sử dụng: 2 Năm.",
+        desc: `Thành phần: Cà phê hòa tan 20%, đường, bột kem
+Hạn sử dụng: 2 Năm
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+HƯỚNG DẪN PHA CÀ PHÊ HÒA TAN:
+1. Cho 45ml nước sôi vào ly
+2. Cho 1 gói cà phê hòa tan MCi vào khuấy đều
+3. Cho thêm đá và thưởng thức, nếu uống nóng cho lượng nước gấp đôi (Dùng 2 gói cho người thích uống đậm)`
+      },
+
+      // DANH MỤC 1: CÀ PHÊ RANG XAY (5)
+      {
+        id: "ground-1", group: "ground", tag: "Cà phê rang xay",
+        img: createImgSVG("CHỒN RANG XAY", "500G", "#2B190E", "#120A05", "#D4AF37"),
+        name: "Cà phê Chồn rang xay (Weasel Ground coffee)", price: 297000,
+        preview: "Cà Phê Chồn Rang Xay Mê Trang 500G - Cao Cấp, Hương Khói Gỗ Độc Đáo, Đậm Đà Thơm Ngon.",
+        desc: `Cà Phê Chồn Rang Xay Mê Trang 500G - Cao Cấp, Hương Khói Gỗ Độc Đáo, Đậm Đà Thơm Ngon
+Cà phê Chồn Mê Trang là dòng cà phê đặc sản được phát triển từ công nghệ lên men vi sinh mô phỏng quá trình tự nhiên. Sản phẩm mang đến hương thơm đặc trưng, vị cà phê đậm đà cùng hậu vị tinh tế, tạo nên trải nghiệm thưởng thức khác biệt dành cho những người yêu thích cà phê cao cấp.
+Với kỹ thuật chế biến riêng của Mê Trang Coffee, mỗi tách cà phê Chồn đều mang dấu ấn đặc trưng bởi hương khói gỗ nhẹ nhàng, vị đậm sâu và cảm giác lưu luyến sau khi thưởng thức.
+✨ ƯU ĐIỂM NỔI BẬT
+Sản xuất theo công nghệ lên men vi sinh hiện đại.
+Hương thơm đặc trưng gợi nhớ mùi khói gỗ cháy.
+Vị cà phê đậm đà, hậu vị kéo dài.
+Phù hợp pha phin truyền thống hoặc thưởng thức cùng sữa và đá.
+THÀNH PHẦN
+100% Cà phê
+HƯỚNG DẪN PHA PHIN
+Cho khoảng 25g cà phê bột vào phin.
+Lắc nhẹ và nén vừa phải.
+Rót khoảng 20ml nước sôi để ủ cà phê từ 30 giây đến 1 phút.
+Tiếp tục châm thêm khoảng 45ml nước sôi và chờ cà phê chiết xuất.
+Thêm đường, sữa hoặc đá theo khẩu vị và thưởng thức.
+📌 THÔNG TIN SẢN PHẨM
+Thương hiệu: Mê Trang Coffee
+Tên sản phẩm: Cà phê Chồn Rang Xay
+Loại sản phẩm: Cà phê bột rang xay
+Khối lượng: 500g
+Thành phần: 100% Arabica
+Xuất xứ: Việt Nam
+Nơi sản xuất: Việt Nam
+Hạn sử dụng: 24 tháng kể từ ngày sản xuất
+Ngày sản xuất: In trên bao bì sản phẩm
+📦 HƯỚNG DẪN BẢO QUẢN
+Bảo quản nơi khô ráo, thoáng mát.
+Tránh ánh nắng trực tiếp.
+Đóng kín bao bì sau khi sử dụng để giữ hương thơm và chất lượng sản phẩm.`
+      },
+      {
+        id: "ground-2", group: "ground", tag: "Cà phê rang xay",
+        img: createImgSVG("CÀ PHÊ BỘT MC3", "500gr/túi", "#2E5A36", "#18331D", "#E8C988"),
+        name: "Cà phê bột MC3 (MC3 ground coffee)", price: 231000,
+        preview: "Cà phê sạch pha phin MC sản xuất trên dây chuyền hiện đại khép kín, vùng nguyên liệu hoàn toàn sạch.",
+        desc: `${MC_DESC}
+Thành phần: 100% Arabica
+Hạn sử dụng: 2 Năm
+Khối lượng tịnh (Net weight): 500gr/túi
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_PHIN_4}`
+      },
+      {
+        id: "ground-3", group: "ground", tag: "Cà phê rang xay",
+        img: createImgSVG("MC CỘNG ĐỒNG", "Bột rang xay", "#8B261D", "#4D130E", "#F3D28B"),
+        name: "Cà phê bột MC Cộng đồng (MC Community Ground Coffee)", price: 92000,
+        preview: "Được chọn lọc từ những hạt cà phê tốt nhất của vùng đất đỏ bazan - Ban Mê Thuật Việt Nam.",
+        desc: `Được chọn lọc từ những hạt cà phê tốt nhất của vùng đất đỏ bazan - Ban Mê Thuật Việt Nam. Kết hợp với công thức pha chế đặc biệt cùng sự tư vấn và giám sát của các nhà khoa học. Metrang tạo ra sản phẩm "MC Cộng đồng" mang đến cho cộng đồng đam mê cà phê những ly cà phê thơm ngon. Giúp bạn minh mẫn, thành công trong mọi lĩnh vực.
+Thành phần: Cà phê Arabica, Robusta
+Hạn sử dụng: 2 Năm
+Bảo quản: Nơi thoáng mát, tránh ánh nắng trực tiếp
+HƯỚNG DẪN PHA CÀ PHÊ MC CỘNG ĐỒNG BỘT:
+1. Cho vào phin 03 muỗng cà phê bột khoảng 25g
+2. Lắc đều và ép nhẹ bên trong
+3. Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+4. Thêm đường, sữa, đá...tùy ý thích của bạn`
+      },
+      {
+        id: "ground-4", group: "ground", tag: "Cà phê rang xay",
+        img: createImgSVG("ARABICA BỘT", "500gram", "#5C3A21", "#331F10", "#E8C988"),
+        name: "Cà phê bột Arabica (Arabica Ground Coffee)", price: 121000,
+        preview: "Cà phê nguyên chất Arabica thường được người Việt Nam gọi là cà phê Chè, trồng ở độ cao 1000 – 1500m.",
+        desc: `Cà phê nguyên chất Arabica thường được người Việt Nam gọi là cà phê Chè. Cây ưa sống ở vùng núi cao, thường được trồng ở độ cao 1000 – 1500m. Hạt cà phê Arabica nhỏ, dài và được đánh giá cao hơn cà phê Robusta vì có hương vị thơm ngon. Đặc biệt, cà phê Arabica nguyên chất có vị chua thanh đặc trưng.
+Đặc điểm cà phê nguyên chất Arabica: Nước có màu nâu đậm, thơm nồng đắng dịu, vị chua thanh đặc trưng, uống có hậu, không lạt theo đá. Hàm lượng caffeine khoảng 1.1 – 1.2%.
+👉 Thành phần: Cà phê Arabica
+👉 Hạn sử dụng: 2 Năm
+👉 Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+👉 Khối lượng (Netweight): 500gram
+HƯỚNG DẪN PHA CÀ PHÊ RANG XAY ARABICA:
+1️⃣ Cho vào phin 03 muỗng cà phê bột khoảng 25g
+2️⃣ Lắc đều và ép nhẹ bên trong
+3️⃣ Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+4️⃣ Thêm đường, sữa, đá...tùy ý thích của bạn
+${BENEFITS_AND_COMMIT}`
+      },
+      {
+        id: "ground-5", group: "ground", tag: "Cà phê rang xay",
+        img: createImgSVG("OCEAN BLUE BỘT", "Zipper 250gr", "#124E78", "#082942", "#7BDFF2"),
+        name: "Cà phê Ocean Blue bột - túi Zipper 250gr (Ocean Blue Ground coffee - 250gr Zipper bag)", price: 90000,
+        preview: "Sản phẩm đặc trưng cho khẩu vị thưởng thức của TP. Nha Trang: đậm đà, thơm nồng, vị đắng dịu.",
+        desc: `${OCEAN_DESC}
+Thành phần: Cà phê Arabica, Robusta, hương cà phê tự nhiên và tổng hợp
+Hạn sử dụng: 2 Năm
+Khối lượng tịnh (Net weight): 500gr
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_PHIN_4}`
+      },
+
+      // DANH MỤC 2: CÀ PHÊ HẠT RANG (5)
+      {
+        id: "bean-1", group: "bean", tag: "Cà phê hạt rang",
+        img: createImgSVG("CULI HẠT", "500gr", "#4A2C18", "#241309", "#E8C988"),
+        name: "Cà phê Culi hạt", price: 252000,
+        preview: "Lựa chọn tỉ mỉ từ những hạt cà phê to tròn của giống cà phê Robusta, hương thơm nồng và đắng dịu.",
+        desc: `Sản phẩm cà phê Culi được chúng tôi lựa chọn tỷ mỉ từ những hạt cà phê to tròn của giống cà phê Robusta. Bằng công thức pha chế riêng biệt, Mê Trang đã cho ra đời một sản phẩm tuyệt hảo nhất với hương thơm nồng và đắng dịu.
+Thành phần: Hạt cà phê Culi Robusta
+Hạn sử dụng: 2 Năm
+Khối lượng tịnh (Net weight): 500gr
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_BEAN_5}`
+      },
+      {
+        id: "bean-2", group: "bean", tag: "Cà phê hạt rang",
+        img: createImgSVG("CÀ PHÊ HẠT MRO", "500gr", "#6B4226", "#382011", "#F2C97D"),
+        name: "Cà phê hạt MRO", price: 305000,
+        preview: "Thành phần: 100% Arabica. Hạn sử dụng: 3 Năm. Khối lượng tịnh: 500gr.",
+        desc: `Thành phần: 100% Arabica
+Hạn sử dụng: 3 Năm
+Khối lượng tịnh (Net weight): 500gr
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+
+HƯỚNG DẪN PHA CÀ PHÊ MRO:
+1. Xay nhỏ cà phê hạt
+2. Cho vào phin 03 muỗng cà phê bột khoảng 25g
+3. Lắc đều và ép nhẹ bên trong
+4. Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+5. Thêm đường, sữa, đá...tùy ý thích của bạn`
+      },
+      {
+        id: "bean-3", group: "bean", tag: "Cà phê hạt rang",
+        img: createImgSVG("OCEAN BLUE HẠT", "500gr", "#155A8A", "#092E4A", "#89E2F5"),
+        name: "Cà phê Ocean Blue hạt", price: 208000,
+        preview: "Sản phẩm đặc trưng cho khẩu vị thưởng thức của TP. Nha Trang, đậm đà, thơm nồng, vị đắng dịu.",
+        desc: `${OCEAN_DESC}
+Thành phần: Cà phê Arabica, Robusta, hương cà phê tự nhiên và tổng hợp
+Hạn sử dụng: 3 Năm
+Khối lượng tịnh (Net weight): 500gr
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_BEAN_5}`
+      },
+      {
+        id: "bean-4", group: "bean", tag: "Cà phê hạt rang",
+        img: createImgSVG("CÀ PHÊ CHỒN HẠT", "500gr", "#2E1A0F", "#120804", "#E5B84B"),
+        name: "Cà phê Chồn hạt", price: 330000,
+        preview: "Thành phần: Cà phê Arabica (Moka). Hạn sử dụng: 2 Năm.",
+        desc: `${WEASEL_DESC}
+Thành phần: Cà phê Arabica (Moka)
+Hạn sử dụng: 2 Năm
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+HƯỚNG DẪN PHA CÀ PHÊ CHỒN HẠT:
+1. Xay nhỏ cà phê hạt
+2. Cho vào phin 03 muỗng cà phê bột khoảng 25g
+3. Lắc đều và ép nhẹ bên trong
+4. Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+5. Thêm đường, sữa, đá...tùy ý thích của bạn`
+      },
+      {
+        id: "bean-5", group: "bean", tag: "Cà phê hạt rang",
+        img: createImgSVG("TÚI HẠT MERO", "500gr/túi", "#3B302A", "#1C1613", "#D8A448"),
+        name: "Cà phê túi hạt MERO", price: 174000,
+        preview: "Sản phẩm cà phê chuyên dành cho pha máy (Metrang và Robusta), chế biến ướt - Wet processing.",
+        desc: `Mero là sản phẩm cà phê chuyên giành cho pha máy, tên viết tắt của Metrang và Robusta là Mero. Các thương hiệu cà phê pha máy trên thế giới, nhất là dòng cà phê của Ý đều làm bằng Arabica, ở Việt Nam rất ít, chỉ khoảng 5% sản lượng trong tổng sản lượng cà phê nhân. Trong khi Việt Nam hầu hết trồng cà phê Robusta, loại cà phê trên thế giới ít sử dụng cho cà phê máy, chủ yếu dùng để sản xuất cà phê hòa tan, phân khúc cà phê giá thấp, ... Tháng 5/2019, Metrang Coffee tung ra thị trường cà phê MERO dùng cho pha máy với chất lượng cao, đáp ứng được thị hiếu người uống cà phê, nâng tầm cà phê Robusta của Việt Nam, khẳng định chất lượng Robusta của Việt Nam không kém Arabica. Một bước minh chứng rằng Robusta của Việt Nam cũng có thể làm thỏa mãn những “gu” cà phê của giới thượng lưu trên thế giới. Mero đã góp phần nâng vị thế cà phê Việt.
+Với MERO, Metrang Coffee đã bước một bước dài trong việc định vị thương của mình, đó là “Đóng góp tích cực cho cộng đồng, cho môi trường và cho ngành cà phê”.
+Thành phần: 30% Arabica - 70% Robusta
+Phương thức: Chế biến ướt - Wet processing
+Hạn sử dụng: 3 Năm
+Khối lượng tịnh (Net weight): 500gr/túi
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_BEAN_5}`
+      },
+
+      // DANH MỤC 3: CÀ PHÊ HÚT CHÂN KHÔNG (5)
+      {
+        id: "vacuum-1", group: "vacuum", tag: "Cà phê hút chân không",
+        img: createImgSVG("MC1 CHÂN KHÔNG", "250gr", "#295C3A", "#14331E", "#E8C988"),
+        name: "Cà phê bột hút chân không MC1 (MC1 vacuum ground coffee)", price: 116000,
+        preview: "Cà phê sạch pha phin MC1 hút chân không 250gr, thành phần 50% Arabica, 50% Robusta.",
+        desc: `${MC_DESC}
+Thành phần: 50% Arabica, 50% Robusta
+Hạn sử dụng: 3 Năm
+Khối lượng tịnh (Net weight): 250gr
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_PHIN_4}`
+      },
+      {
+        id: "vacuum-2", group: "vacuum", tag: "Cà phê hút chân không",
+        img: createImgSVG("OCEAN BLUE HCK", "250gr", "#104A73", "#07263D", "#7BDFF2"),
+        name: "Cà phê Ocean Blue hút chân không (Ocean Blue vacuum ground coffee)", price: 163000,
+        preview: "Ocean Blue hút chân không 250gr, hương vị đặc trưng TP. Nha Trang.",
+        desc: `${OCEAN_DESC}
+Thành phần: Cà phê Arabica, Robusta, hương cà phê tự nhiên và tổng hợp
+Hạn sử dụng: 3 Năm
+Khối lượng tịnh (Net weight): 250gr
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_PHIN_4}`
+      },
+      {
+        id: "vacuum-3", group: "vacuum", tag: "Cà phê hút chân không",
+        img: createImgSVG("CHỒN HCK", "250gr", "#2C180E", "#120904", "#E2B857"),
+        name: "Cà phê Chồn hút chân không (Weasel vacuum ground coffee)", price: 182000,
+        preview: "Cà phê Chồn hút chân không 250gr, thành phần Cà phê Arabica (Moka).",
+        desc: `${WEASEL_DESC}
+Thành phần: Cà phê Arabica (Moka)
+Hạn sử dụng: 3 Năm
+Khối lượng tịnh (Net weight): 250gr
+Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+${BREW_PHIN_4}`
+      },
+      {
+        id: "vacuum-4", group: "vacuum", tag: "Cà phê hút chân không",
+        img: createImgSVG("ROBUSTA HCK", "250gram", "#5A2D16", "#2E1508", "#F0C97E"),
+        name: "Cà phê bột hút chân không Robusta (Robusta Vacuum Ground Coffee)", price: 139000,
+        preview: "100% hạt cà phê Robusta (cà phê Vối), đậm đà mạnh mẽ, hàm lượng caffeine khoảng 1.0%.",
+        desc: `➡️ Từ những hạt cà phê Robusta nguyên chất được lựa chọn kỹ lưỡng kết hợp với nghệ thuật rang đặc biệt, Mê Trang tạo ra sản phẩm cà phê Robusta nguyên chất đậm đà, khó quên.
+➡️ Cà phê nguyên chất Robusta thường được người Việt Nam gọi là cà phê Vối. Đây là loại cà phê được trồng chủ yếu tại Việt Nam. Hạt cà phê Robusta có hình dạng bầu dục, hơi tròn, hàm lượng caffein cao nhưng hương vị không tinh khiết bằng cà phê Arabica.
+☕☕ Đặc điểm sản phẩm: Nước màu nâu, đậm đà, thơm gắt, vị đắng giống như tên gọi: Robust tức là mạnh mẽ. Với hàm lượng caffeine khoảng 1.0 %
+👉 Thành phần: 100% hạt cà phê Robusta
+👉 Hạn sử dụng: 3 Năm
+👉 Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+👉 Khối lượng (Netweight): 250gram
+HƯỚNG DẪN PHA CÀ PHÊ RANG XAY ROBUSTA:
+1 Cho vào phin 03 muỗng cà phê bột khoảng 25g
+2 Lắc đều và ép nhẹ bên trong
+3 Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+4 Thêm đường, sữa, đá...tùy ý thích của bạn
+${BENEFITS_AND_COMMIT}`
+      },
+      {
+        id: "vacuum-5", group: "vacuum", tag: "Cà phê hút chân không",
+        img: createImgSVG("ARABICA ROBUSTA", "250gram", "#6E3A1E", "#381B0C", "#F2CE85"),
+        name: "Cà phê bột hút chân không Arabica Robusta (Arabica Robusta Vacuum Ground Coffee)", price: 151000,
+        preview: "Sự kết hợp tinh túy giữa Arabica và Robusta, nước nâu đậm, thơm nồng đắng dịu, caffeine 1.1 – 1.2%.",
+        desc: `👍 👍 Cà phê Arabica Robusta nguyên chất là sự kết hợp tinh túy giữa 2 loại cà phê Arabica và Robusta để tạo ra sản phẩm có vị đậm đà của Robusta hòa quyện với hương Arabica thơm nồng nguyên chất.
+➡️ Từ hai loại cà phê nguyên chất Arabica và Robusta được kết hợp với nhau theo tỷ lệ nhất định, chúng tôi đã chọn lọc kỹ từng hạt để đảm bảo chất lượng tốt nhất. Sản phẩm là kết quả của phương pháp kết hợp pha chế đầy sáng tạo chiết xuất một cách tinh tuý từ hai loại cà phê Arabica và Robusta.
+☕☕ Đặc điểm sản phẩm: Nước có màu nâu đậm, thơm nồng đắng dịu, đậm đà, uống có hậu, không lạt theo đá. Hàm lượng caffeine khoảng 1.1 – 1.2%.
+👉 Thành phần: 100% Arabica, Robusta
+👉 Hạn sử dụng: 3 Năm
+👉 Bảo quản nơi khô ráo, tránh ánh nắng trực tiếp
+👉 Khối lượng (Netweight): 250gram
+HƯỚNG DẪN PHA CÀ PHÊ RANG XAY ARABICA ROBUSTA:
+1️⃣ Cho vào phin 03 muỗng cà phê bột khoảng 25g
+2️⃣ Lắc đều và ép nhẹ bên trong
+3️⃣ Dùng nước đang sôi châm vào phin 20ml cho cà phê thấm đều, sau đó châm nước sôi lại lần 2 khoảng 45ml là đủ
+4️⃣ Thêm đường, sữa, đá...tùy ý thích của bạn
+${BENEFITS_AND_COMMIT}`
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("metrang_5pages_cart") || "[]");
+    const fmt = v => v.toLocaleString("vi-VN") + "₫";
+
+    function notify(msg) {
+      const bar = document.getElementById("toast-bar");
+      bar.textContent = msg;
+      bar.style.display = "block";
+      clearTimeout(window._nt);
+      window._nt = setTimeout(() => { bar.style.display = "none"; }, 2200);
+    }
+
+    function openPage(name) {
+      document.querySelectorAll(".view-page").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
+      document.getElementById("page-" + name).classList.add("active");
+      const tab = document.getElementById("tab-" + name);
+      if (tab) tab.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openProductModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("prod-modal-content").innerHTML = `
+        <div class="modal-top">
+          <img src="${p.img}" alt="${p.name}" />
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--caramel);">${p.tag}</div>
+            <h2 style="font-size:19px; color:var(--espresso); margin:4px 0 8px;">${p.name}</h2>
+            <div style="font-size:21px; font-weight:800; color:var(--err); margin-bottom:10px;">Giá bán: ${fmt(p.price)}</div>
+            <button class="btn-gold" onclick="addProductToCart('${p.id}'); closeProdModal();">Thêm vào đơn hàng</button>
+          </div>
+        </div>
+        <div class="modal-desc">${p.desc}</div>
+      `;
+      document.getElementById("prod-modal").classList.add("open");
+    }
+
+    function closeProdModal() {
+      document.getElementById("prod-modal").classList.remove("open");
+    }
+
+    function cardTemplate(p) {
+      return `
+        <div class="prod-card">
+          <div class="prod-thumb-box">
+            <span class="prod-tag">${p.tag}</span>
+            <img src="${p.img}" alt="${p.name}" />
+          </div>
+          <div class="prod-body">
+            <h3 class="prod-name">${p.name}</h3>
+            <p class="prod-preview">${p.preview}</p>
+            <div class="prod-price">${fmt(p.price)}</div>
+            <div class="prod-btns">
+              <button class="btn-sec" onclick="openProductModal('${p.id}')">Mô tả</button>
+              <button class="btn-add" onclick="addProductToCart('${p.id}')">Đặt hàng</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeProducts() {
+      document.getElementById("home-new-grid").innerHTML =
+        PRODUCTS.filter(p => p.group === "new").map(cardTemplate).join("");
+    }
+
+    function renderProductsPage(filter = "all") {
+      const groups = [
+        { key: "ground", heading: "DANH MỤC 1: CÀ PHÊ RANG XAY" },
+        { key: "bean", heading: "DANH MỤC 2: CÀ PHÊ HẠT RANG" },
+        { key: "vacuum", heading: "DANH MỤC 3: CÀ PHÊ HÚT CHÂN KHÔNG" },
+        { key: "new", heading: "SẢN PHẨM MỚI" }
+      ];
+      let html = "";
+      groups.forEach(g => {
+        if (filter === "all" || filter === g.key) {
+          const list = PRODUCTS.filter(p => p.group === g.key);
+          html += `<h3 class="cat-banner">${g.heading}</h3><div class="products-grid">${list.map(cardTemplate).join("")}</div>`;
+        }
+      });
+      document.getElementById("catalog-groups").innerHTML = html;
+    }
+
+    function setCategoryFilter(key, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProductsPage(key);
+    }
+
+    function saveCartState() {
+      localStorage.setItem("metrang_5pages_cart", JSON.stringify(cart));
+      refreshCartViews();
+    }
+
+    function addProductToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const found = cart.find(x => x.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, qty: 1 });
+      saveCartState();
+      notify(`Đã thêm "${p.name}" vào giỏ hàng.`);
+    }
+
+    function updateQty(id, diff) {
+      const idx = cart.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += diff;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCartState();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(x => x.id !== id);
+      saveCartState();
+      notify("Đã xóa sản phẩm.");
+    }
+
+    function computeTotals() {
+      const qty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const sub = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const ship = sub === 0 ? 0 : (sub >= 300000 ? 0 : 30000);
+      return { qty, sub, ship, total: sub + ship };
+    }
+
+    function refreshCartViews() {
+      const { qty, sub, ship, total } = computeTotals();
+      document.getElementById("cart-count-badge").textContent = qty;
+
+      const tbody = document.getElementById("order-rows");
+      tbody.innerHTML = cart.length === 0
+        ? `<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--muted);">Chưa có sản phẩm nào. Nhấn "Tiếp tục mua sắm" để thêm sản phẩm.</td></tr>`
+        : cart.map(item => `
+          <tr>
+            <td><img class="mini-img" src="${item.img}" alt="${item.name}" /></td>
+            <td><strong>${item.name}</strong></td>
+            <td>${fmt(item.price)}</td>
+            <td>
+              <div class="qty-box">
+                <button onclick="updateQty('${item.id}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button onclick="updateQty('${item.id}', 1)">+</button>
+              </div>
+            </td>
+            <td><strong style="color:var(--err);">${fmt(item.price * item.qty)}</strong></td>
+            <td><button class="rm-btn" onclick="removeFromCart('${item.id}')">Xóa</button></td>
+          </tr>
+        `).join("");
+
+      document.getElementById("sum-qty").textContent = qty;
+      document.getElementById("sum-sub").textContent = fmt(sub);
+      document.getElementById("sum-ship").textContent = fmt(ship);
+      document.getElementById("sum-total").textContent = fmt(total);
+
+      const giftEl = document.getElementById("gift-status");
+      if (sub >= 199000) giftEl.textContent = "🎁 Đơn hàng đạt điều kiện ưu đãi tặng phin nhôm từ 199.000đ.";
+      else if (sub > 0) giftEl.textContent = `Mua thêm ${fmt(199000 - sub)} để đạt mốc 199.000đ.`;
+      else giftEl.textContent = "";
+
+      const chkItems = document.getElementById("checkout-line-items");
+      chkItems.innerHTML = cart.length === 0
+        ? `<p style="color:var(--muted); font-size:14px;">Chưa có sản phẩm trong đơn hàng.</p>`
+        : cart.map(item => `
+          <div style="display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:14px;">
+            <div><strong>${item.name}</strong><br><span style="color:var(--muted);">Số lượng: ${item.qty} × ${fmt(item.price)}</span></div>
+            <strong>${fmt(item.price * item.qty)}</strong>
+          </div>
+        `).join("");
+      document.getElementById("chk-ship").textContent = fmt(ship);
+      document.getElementById("chk-total").textContent = fmt(total);
+    }
+
+    function proceedCheckout() {
+      if (cart.length === 0) {
+        notify("Vui lòng chọn ít nhất 1 sản phẩm trước khi thanh toán.");
+        return;
+      }
+      document.getElementById("checkout-panel").style.display = "grid";
+      document.getElementById("checkout-success").style.display = "none";
+      openPage("checkout");
+    }
+
+    function confirmOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        notify("Giỏ hàng đang trống.");
+        return;
+      }
+      const name = document.getElementById("f-name").value.trim();
+      const phone = document.getElementById("f-phone").value.trim();
+      const email = document.getElementById("f-email").value.trim();
+      const city = document.getElementById("f-city").value.trim();
+      const ward = document.getElementById("f-ward").value.trim();
+      const addr = document.getElementById("f-addr").value.trim();
+      const note = document.getElementById("f-note").value.trim();
+      const pay = document.querySelector('input[name="payMethod"]:checked').value;
+      const { total } = computeTotals();
+      const code = "MT" + Date.now().toString().slice(-6);
+
+      document.getElementById("receipt-box").innerHTML = `
+        <p><strong>Mã đơn hàng:</strong> <span style="color:var(--err); font-size:17px;">${code}</span></p>
+        <p><strong>Họ và tên:</strong> ${name}</p>
+        <p><strong>Số điện thoại:</strong> ${phone}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Địa chỉ nhận hàng:</strong> ${addr}, ${ward}, ${city}</p>
+        <p><strong>Phương thức thanh toán:</strong> ${pay}</p>
+        ${note ? `<p><strong>Ghi chú đơn hàng:</strong> ${note}</p>` : ""}
+        <p><strong>Tổng tiền cần thanh toán:</strong> <strong style="color:var(--err);">${fmt(total)}</strong></p>
+      `;
+
+      cart = [];
+      saveCartState();
+      document.getElementById("checkout-panel").style.display = "none";
+      document.getElementById("checkout-success").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function continueShoppingAfterOrder() {
+      document.getElementById("checkout-panel").style.display = "grid";
+      document.getElementById("checkout-success").style.display = "none";
+      openPage("products");
+    }
+
+    renderHomeProducts();
+    renderProductsPage("all");
+    refreshCartViews();
+  </script>
+</body>
+</html>
